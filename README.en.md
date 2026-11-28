@@ -4,7 +4,8 @@
 
 ## Introduction
 
-Metal Frame Limiter is a macOS **game frame-rate (FPS) limiter** for **PlayCover**. It controls the pacing of `CAMetalLayer.nextDrawable` in the game's Metal presentation path so the game runs at a chosen target frame rate, and it provides a menu bar control panel.
+Metal Frame Limiter is a macOS **game frame-rate (FPS) limiter** for **PlayCover**. 
+It controls the pacing of `CAMetalLayer.nextDrawable` in the game's Metal presentation path so the game runs at a chosen target frame rate, and it provides a menu bar control panel.
 
 ![Metal Frame Limiter menu bar control panel](image.png)
 

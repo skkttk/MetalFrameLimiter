@@ -4,7 +4,8 @@
 
 ## 简介
 
-Metal Frame Limiter 是一款面向 **PlayCover** 的 macOS **游戏帧率（FPS）限制工具**，它通过控制游戏 Metal 呈现路径中的 `CAMetalLayer.nextDrawable` 节拍，让游戏按指定目标帧率运行，并提供一个菜单栏控制面板。
+Metal Frame Limiter 是一款面向 **PlayCover** 的 macOS **游戏帧率（FPS）限制工具**。
+它通过控制游戏 Metal 呈现路径中的 `CAMetalLayer.nextDrawable` 节拍，让游戏按指定目标帧率运行，并提供一个菜单栏控制面板。
 
 ![Metal Frame Limiter 菜单栏控制面板](image.png)
 
