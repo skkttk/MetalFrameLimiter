@@ -17,7 +17,11 @@ cp "$ROOT_DIR/scripts/release-install.sh" "$STAGE/Install.command"
 cp "$ROOT_DIR/scripts/release-uninstall.sh" "$STAGE/Uninstall.command"
 chmod +x "$STAGE/Install.command" "$STAGE/Uninstall.command"
 cp "$ROOT_DIR/README.md" "$STAGE/README.md"
+cp "$ROOT_DIR/README.en.md" "$STAGE/README.en.md"
 cp "$ROOT_DIR/NOTES.md" "$STAGE/NOTES.md"
+cp "$ROOT_DIR/NOTES.en.md" "$STAGE/NOTES.en.md"
+cp "$ROOT_DIR/image.png" "$STAGE/image.png"
 cp "$ROOT_DIR/LICENSE" "$STAGE/LICENSE"
+find "$STAGE" -name '.DS_Store' -delete
 (cd "$ROOT_DIR/release" && zip -qr "$NAME.zip" "$NAME")
 echo "$ZIP"

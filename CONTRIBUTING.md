@@ -37,15 +37,13 @@ build/MetalFrameLimiterMenu.app
 
 - Do not overwrite game-owned GameController handlers.
 - Gamepad shortcut state is driven by `GCController.input` element events.
-- Keyboard shortcut events use a listen-only `CGEventTap`; ignore autorepeat.
+- Keyboard shortcut events use a listen-only `CGEventTap` and ignore autorepeat.
 - Keep the render thread free of file I/O and logging.
 
 ## Pull requests
 
-Include a behavior summary, test commands/results, controller model, and macOS/
-PlayCover versions. Do not submit anti-cheat bypasses or exploit automation.
+Include a behavior summary, test commands and results, controller model, and macOS/PlayCover versions. Do not submit anti-cheat bypasses or exploit automation.
 
 ## License
 
-By contributing, you agree that your contribution is licensed under
-`GPL-3.0-only`.
+By contributing, you agree that your contribution is licensed under `GPL-3.0-only`.
