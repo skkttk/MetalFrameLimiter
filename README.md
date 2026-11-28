@@ -4,7 +4,7 @@
 
 ## 简介
 
-Metal Frame Limiter 是一个面向 **PlayCover / PlayTools** 的 macOS 帧率限制工具，它通过控制游戏 Metal 呈现路径中的 `CAMetalLayer.nextDrawable` 节拍，让游戏按指定目标帧率获取 drawable，并提供一个菜单栏控制面板。
+Metal Frame Limiter 是一款面向 **PlayCover** 的 macOS **游戏帧率（FPS）限制工具**，它通过控制游戏 Metal 呈现路径中的 `CAMetalLayer.nextDrawable` 节拍，让游戏按指定目标帧率运行，并提供一个菜单栏控制面板。
 
 ![Metal Frame Limiter 菜单栏控制面板](image.png)
 
@@ -24,22 +24,32 @@ Metal Frame Limiter 是一个面向 **PlayCover / PlayTools** 的 macOS 帧率�
 
 ## 适用条件
 
-- 最新版 PlayCover + PlayTools。
-- 游戏通过 `CAMetalLayer.nextDrawable` 呈现画面。
+- 游戏运行在最新版 PlayCover Nightly 并注入 PlayTools。
+- 游戏通过调用 `CAMetalLayer.nextDrawable` 呈现画面。
 - 其他插件不能已经占用或替换同一条 `nextDrawable` Hook。
-- 安装、卸载和测试前先完全退出游戏。
 
 ## 安装与卸载
 
-下载 Release 中的 `MetalFrameLimiter-<version>.zip`，解压后双击 `Install.command` 安装，双击 `Uninstall.command` 卸载。
+下载 Release 中的 `MetalFrameLimiter-<version>.zip`，解压后：
 
-安装脚本会把 dylib 放入 PlayCover 的 `UserPlugins`，把菜单 App 放入 `MetalFrameLimiter` 控制目录，并写入默认配置。
+- 双击 Install.command 安装；
+- 双击 Uninstall.command 卸载。
 
-首次使用键盘快捷键时，需要在“系统设置 → 隐私与安全性 → 输入监控/辅助功能”中给游戏 App 授权。
+安装脚本会：
 
-卸载会删除插件、菜单 App、配置、偏好和缓存；TCC 权限需要手动移除。
+- 把 dylib 放入 PlayCover 的 `UserPlugins`；
+- 把菜单 App 放入 `MetalFrameLimiter` 控制目录；
+- 并写入默认配置。
 
-## 构建
+启动游戏时，插件和菜单 App 就会同步运行。
+
+首次使用键盘快捷键时，需要在 “系统设置 → 隐私与安全性 → 输入监控/辅助功能” 中给游戏 App 授权。
+
+由于项目使用 ad-hoc 签名且未公证，首次在另一台 Mac 上运行安装脚本时可能需要在“系统设置 → 隐私与安全性”底部点击“仍要打开”。
+
+卸载脚本会删除插件、菜单 App、配置、偏好和缓存；输入监控权限需要手动移除。
+
+## 从源码构建
 
 需要 Xcode Command Line Tools：
 

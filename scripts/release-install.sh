@@ -40,6 +40,8 @@ codesign --force --sign - "$APP/Frameworks/UserPlugins/$PLUGIN_NAME" >/dev/null
 pkill -x MetalFrameLimiterMenu >/dev/null 2>&1 || true
 rm -f "$CONTROL_DIR/game.sock" "$CONTROL_DIR/ui.sock" "$CONTROL_DIR/helper_launch.json"
 ditto "$ROOT_DIR/$MENU_APP" "$CONTROL_DIR/$MENU_APP"
+xattr -dr com.apple.quarantine \
+  "$CONTROL_DIR/$MENU_APP" 2>/dev/null || true
 codesign --force --deep --sign - "$CONTROL_DIR/$MENU_APP" >/dev/null
 
 rm -f "$CONTROL_DIR/target_fps" "$CONTROL_DIR/selected_fps.txt" \

@@ -59,6 +59,8 @@ rm -f "$CONTROL_DIR/target_fps" "$CONTROL_DIR/selected_fps.txt" \
       "$CONTROL_DIR/status.txt"
 ditto "$ROOT_DIR/build/MetalFrameLimiterMenu.app" \
   "$CONTROL_DIR/MetalFrameLimiterMenu.app"
+xattr -dr com.apple.quarantine \
+  "$CONTROL_DIR/MetalFrameLimiterMenu.app" 2>/dev/null || true
 codesign --force --deep --sign - \
   "$CONTROL_DIR/MetalFrameLimiterMenu.app" >/dev/null
 if [[ ! -e "$CONTROL_DIR/config.json" ]]; then

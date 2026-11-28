@@ -4,7 +4,7 @@
 
 ## Introduction
 
-Metal Frame Limiter is a macOS frame-rate limiter for **PlayCover / PlayTools**. It paces `CAMetalLayer.nextDrawable` in the game's Metal presentation path so the game acquires drawables at a chosen target frame rate, and it includes a menu bar control panel.
+Metal Frame Limiter is a macOS **game frame-rate (FPS) limiter** for **PlayCover**. It controls the pacing of `CAMetalLayer.nextDrawable` in the game's Metal presentation path so the game runs at a chosen target frame rate, and it provides a menu bar control panel.
 
 ![Metal Frame Limiter menu bar control panel](image.png)
 
@@ -24,22 +24,32 @@ Metal Frame Limiter is a macOS frame-rate limiter for **PlayCover / PlayTools**.
 
 ## Requirements
 
-- The latest PlayCover and PlayTools.
-- The game must render through `CAMetalLayer.nextDrawable`.
+- The game runs on the latest PlayCover Nightly with PlayTools injected.
+- The game renders through `CAMetalLayer.nextDrawable`.
 - No other plugin may already own or replace the same `nextDrawable` hook.
-- Quit the game completely before installing, uninstalling, or testing.
 
 ## Install and Uninstall
 
-Download `MetalFrameLimiter-<version>.zip` from Releases, extract it, then double-click `Install.command` to install or `Uninstall.command` to uninstall.
+Download `MetalFrameLimiter-<version>.zip` from Releases and extract it, then:
 
-The installer copies the dylib into PlayCover's `UserPlugins` directory, copies the menu app into the `MetalFrameLimiter` control directory, and writes a default configuration.
+- Double-click `Install.command` to install.
+- Double-click `Uninstall.command` to uninstall.
 
-The first time you use a keyboard shortcut, grant the game app Input Monitoring or Accessibility permission in System Settings → Privacy & Security.
+The installer:
 
-Uninstalling removes the plugin, menu app, configuration, preferences, and caches. TCC permissions must be removed manually.
+- Copies the dylib into PlayCover's `UserPlugins` directory.
+- Copies the menu app into the `MetalFrameLimiter` control directory.
+- Writes a default configuration.
 
-## Build
+When the game starts, the plugin and menu app run together.
+
+The first time you use the keyboard shortcut, grant the game app Input Monitoring or Accessibility permission in System Settings → Privacy & Security.
+
+Because the project uses an ad-hoc signature and is not notarized, running the installer on another Mac for the first time may require clicking “Open Anyway” at the bottom of System Settings → Privacy & Security.
+
+The uninstaller removes the plugin, menu app, configuration, preferences, and caches. Input Monitoring permissions must be removed manually.
+
+## Build from Source
 
 Xcode Command Line Tools are required:
 
